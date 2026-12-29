@@ -128,7 +128,7 @@ Use `sudo-mcp-no-blocklist` **ONLY** in isolated test environments:
 1. Check the MCP configuration file location for your tool
 2. Verify the project path is correct and absolute
 3. Check logs in stderr for error messages
-4. Ensure .NET 10 SDK is installed: `dotnet --version`
+4. Ensure .NET 11 SDK is installed: `dotnet --version`
 
 ### Authentication Failures
 

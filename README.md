@@ -41,7 +41,7 @@ sudo-mcp is a C# MCP server that integrates with Claude Desktop (or any MCP clie
 - ✅ **Configurable Command Validation** - Optional blocklist to prevent dangerous operations (Linux, macOS, and Windows patterns)
 - 📝 **Comprehensive Audit Logging** - Every command attempt logged with full details
 - ⚙️ **Runtime Configuration** - Command-line arguments for blocklist, timeouts, and logging
-- 🚀 **.NET 10** - Built on the latest .NET platform with C# 12
+- 🚀 **.NET 11** - Built on the latest .NET platform with C# 12
 - 🍎 **Cross-Platform** - Supports Linux (x64/ARM64), macOS (Intel/Apple Silicon), and Windows 11 (x64)
 
 ## Quick Start (Claude Code)
@@ -75,7 +75,7 @@ Restart Claude Code and approve authentication prompts when commands execute. **
 
 ## Prerequisites
 
-- **(If Building) .NET 10 SDK** - Install from [dotnet.microsoft.com](https://dotnet.microsoft.com/)
+- **(If Building) .NET 11 SDK** - Install from [dotnet.microsoft.com](https://dotnet.microsoft.com/)
 - **Linux, macOS, or Windows 11** - Supported platforms
 - **Linux**: Polkit authentication agent - Required for graphical authentication (typically included in desktop environments)
 - **macOS**: `sudo` (included by default) - Uses native osascript password dialogue for authentication
@@ -632,7 +632,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - Built with [Model Context Protocol](https://modelcontextprotocol.io/)
 - Uses [System.CommandLine](https://github.com/dotnet/command-line-api) for argument parsing
-- Powered by [.NET 10](https://dot.net)
+- Powered by [.NET 11](https://dot.net)
 
 ## Related Documentation
 
