@@ -20,7 +20,7 @@ public class BlocklistExamplesTests
         // Arrange: Load the example blocklist-default.json file
         string examplePath = Path.Combine(
             Directory.GetCurrentDirectory(),
-            "..", "..", "..", "..", "..", // Navigate up from bin/Debug/net10.0 to repo root
+            "..", "..", "..", "..", "..", // Navigate up from bin/Debug/net11.0 to repo root
             "examples",
             "blocklist-default.json"
         );
@@ -79,7 +79,7 @@ public class BlocklistExamplesTests
         // Arrange: Load the example blocklist file
         string examplePath = Path.Combine(
             Directory.GetCurrentDirectory(),
-            "..", "..", "..", "..", "..", // Navigate up from bin/Debug/net10.0 to repo root
+            "..", "..", "..", "..", "..", // Navigate up from bin/Debug/net11.0 to repo root
             "examples",
             filename
         );

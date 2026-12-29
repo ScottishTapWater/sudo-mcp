@@ -6,7 +6,7 @@ sudo-mcp is a C# MCP server that allows AI models to execute privileged commands
 
 ## Key Technologies
 
-- **.NET 10** with C# 12
+- **.NET 11** with C# 12
 - **MCP (Model Context Protocol)** - stdio transport
 - **System.CommandLine** - argument parsing
 - **polkit/pkexec** - privilege escalation (Linux)
@@ -94,7 +94,7 @@ dotnet test --filter "Category=Integration"
 
 **Requirements**:
 - Docker installed and running
-- .NET 10 SDK
+- .NET 11 SDK
 - TestContainers automatically builds and manages Docker containers
 - No `--privileged` mode needed - polkit configured for internal auth
 
@@ -416,12 +416,12 @@ Runs on all PRs and pushes to master:
 - **macOS build**: Builds and verifies macOS ARM64 binary
 - **Windows build**: Builds and verifies Windows x64 binary
 - Uploads test results as artifacts
-- Uses .NET 10 preview on Ubuntu runners
+- Uses .NET 11 on Ubuntu runners
 
 ## Resources
 
 - MCP Specification: https://modelcontextprotocol.io/
-- .NET 10 Documentation: https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/
+- .NET 11 Documentation: https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/
 - System.CommandLine: https://github.com/dotnet/command-line-api
 - polkit Documentation: https://www.freedesktop.org/software/polkit/docs/latest/
 

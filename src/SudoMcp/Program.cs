@@ -7,40 +7,50 @@ using SudoMcp.Configuration;
 using SudoMcp.Models;
 using SudoMcp.Services;
 
-Option<string?> blocklistFileOption = new(
-    aliases: ["--blocklist-file", "-b"],
-    description: "Path to custom blocklist JSON file (uses embedded default if not specified)");
+Option<string?> blocklistFileOption = new("--blocklist-file", "-b")
+{
+    Description = "Path to custom blocklist JSON file (uses embedded default if not specified)"
+};
 
-Option<bool> noBlocklistOption = new(
-    aliases: ["--no-blocklist"],
-    description: "Disable blocklist validation (DANGEROUS)",
-    getDefaultValue: () => false);
+Option<bool> noBlocklistOption = new("--no-blocklist")
+{
+    Description = "Disable blocklist validation (DANGEROUS)"
+};
 
-Option<string> auditLogOption = new(
-    aliases: ["--audit-log", "-a"],
-    description: "Path to audit log file",
-    getDefaultValue: () =>
+Option<string> auditLogOption = new("--audit-log", "-a")
+{
+    Description = "Path to audit log file",
+    DefaultValueFactory = _ =>
     {
         if (OperatingSystem.IsMacOS())
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library/Logs/sudo-mcp/audit.log");
         if (OperatingSystem.IsWindows())
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "sudo-mcp", "audit.log");
         return "/var/log/sudo-mcp/audit.log";
-    });
+    }
+};
 
-Option<int> timeoutOption = new(
-    aliases: ["--timeout", "-t"],
-    description: "Default command execution timeout in seconds",
-    getDefaultValue: () => 15);
+Option<int> timeoutOption = new("--timeout", "-t")
+{
+    Description = "Default command execution timeout in seconds",
+    DefaultValueFactory = _ => 15
+};
 
 RootCommand rootCommand = new("sudo-mcp: MCP server for privileged command execution");
-rootCommand.AddOption(blocklistFileOption);
-rootCommand.AddOption(noBlocklistOption);
-rootCommand.AddOption(auditLogOption);
-rootCommand.AddOption(timeoutOption);
+rootCommand.Options.Add(blocklistFileOption);
+rootCommand.Options.Add(noBlocklistOption);
+rootCommand.Options.Add(auditLogOption);
+rootCommand.Options.Add(timeoutOption);
 
-rootCommand.SetHandler(async (blocklistFile, noBlocklist, auditLog, timeout) =>
+rootCommand.SetAction(async (result, cancellationToken) =>
 {
+    string? blocklistFile = result.GetValue(blocklistFileOption);
+    bool noBlocklist = result.GetValue(noBlocklistOption);
+    string auditLog = result.GetRequiredValue(auditLogOption);
+    int timeout = result.GetValue(timeoutOption);
+
+    // Clients can start the server in a large directory tree. Avoid recursive configuration watches.
+    Environment.SetEnvironmentVariable("DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE", "false");
     HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
 
     // CRITICAL: All logs to stderr for stdio transport compatibility
@@ -136,11 +146,10 @@ rootCommand.SetHandler(async (blocklistFile, noBlocklist, auditLog, timeout) =>
     logger.LogInformation("Audit log: {AuditLog}", auditLog);
     logger.LogInformation("Timeout: {Timeout} seconds", timeout);
 
-    await host.RunAsync();
+    await host.RunAsync(cancellationToken);
+});
 
-}, blocklistFileOption, noBlocklistOption, auditLogOption, timeoutOption);
-
-return await rootCommand.InvokeAsync(args);
+return await rootCommand.Parse(args).InvokeAsync();
 
 /// <summary>
 /// Root element for blocklist JSON files (wraps BlockedCommands).
