@@ -1,4 +1,4 @@
-using FluentAssertions;
+using AwesomeAssertions;
 using SudoMcp.Services;
 using Xunit;
 
